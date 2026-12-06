@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#064e3b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>دكّاني الذكي - إدارة المحل بالليرة السورية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['system-ui', '-apple-system', 'Segoe UI', 'Tahoma', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            950: '#022c22',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+            background-color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+        }
+<!-- ... existing code ... -->
+                    <h1 class="font-extrabold text-base sm:text-lg leading-tight">دكّاني الذكي</h1>
+                    <p class="text-[11px] text-emerald-200 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+                        <span>يعمل بدون إنترنت • ذاكرة الجوال (ل.س)</span>
+                    </p>
+                </div>
+            </div>
+<!-- ... existing code ... -->
+                        <div>
+                            <h2 class="font-bold text-sm sm:text-base">مساعد المحل الذكي</h2>
+                            <p class="text-[11px] text-emerald-200">يحلل بضاعتك ومبيعاتك من ذاكرة الجوال بدون نت</p>
+                        </div>
+                    </div>
+                    <span class="text-[11px] bg-emerald-800 border border-emerald-600/50 px-2.5 py-1 rounded-full text-emerald-100 font-semibold">أوفلاين 100%</span>
+                </div>
+<!-- ... existing code ... -->
+            <p class="text-xs text-slate-600 leading-relaxed">
+                جميع بيانات محلك محفوظة تلقائياً في <strong>ذاكرة الجوال الداخلية (Local Storage)</strong> وتعمل بدون إنترنت نهائياً. يمكنك تصدير نسخة احتياطية أو تفريغ البيانات التجريبية للبدء بمحلك من الصفر.
+            </p>
+<!-- ... existing code ... -->
+        // ==========================================================
+        // 1. STORAGE KEYS & SYRIAN CURRENCY FORMATTER (100% OFFLINE)
+        // ==========================================================
+        const STORAGE_KEY_PRODUCTS = "dukkany_sy_products_v1";
+        const STORAGE_KEY_SALES = "dukkany_sy_sales_v1";
+
+        function formatSYP(amount) {
+            const num = Math.round(Number(amount) || 0);
+            return num.toLocaleString("en-US") + " ل.س";
+        }
+<!-- ... existing code ... -->
+        // Boot App & Register Offline PWA Manifest
+        function setupOfflineAppSupport() {
+            // Request persistent device storage so phone OS doesn't clear shop data
+            if (navigator.storage && navigator.storage.persist) {
+                navigator.storage.persist().catch(() => {});
+            }
+
+            // Inject dynamic Web App Manifest for installing on phone home screen
+            const manifest = {
+                name: "دكّاني الذكي - إدارة المحل",
+                short_name: "دكّاني",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#f8fafc",
+                theme_color: "#064e3b",
+                dir: "rtl",
+                lang: "ar"
+            };
+            const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+            const manifestLink = document.createElement("link");
+            manifestLink.rel = "manifest";
+            manifestLink.href = URL.createObjectURL(manifestBlob);
+            document.head.appendChild(manifestLink);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            setupOfflineAppSupport();
+            loadInitialData();
+            refreshAllViews();
+        });
+    </script>
+</body>
+</html>
